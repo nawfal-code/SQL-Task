@@ -1,0 +1,51 @@
+create database ecommerce; 
+use ecommerce;
+create table customers(id int auto_increment primary key
+					   , name varchar(50) not null
+                       , email varchar(25)
+                       , address varchar(255)
+);
+create table orders(id int auto_increment primary key
+					, customer_id int
+					, order_date date 
+					, total_amount decimal(10,2)
+					,foreign key(customer_id) references customers(id)
+);
+create table products(   id  int auto_increment primary key
+					   , name varchar(50) not null
+                       , price decimal(10,2)
+                       , description text
+);
+insert into customers(name,email,address) values("Adam","adam001@gmail.com","chennai");
+insert into customers(name,email,address) values("Abdul","abdul786@gmail.com","thanjavur");
+insert into customers(name,email,address) values("John","john007@gmail.com","trichy");
+insert into customers(name,email,address) values("Sam","sam11@gmail.com","trichy");
+insert into customers(name,email,address) values("Ram","ram0@gmail.com","ramanathapuram");
+insert into customers(name,email,address) values("Krish","krish00@gmail.com","dindigul");
+
+
+insert into orders(customer_id,order_date,total_amount) values(1,curdate()-interval 5 day,800.00);
+insert into orders(customer_id,order_date,total_amount) values(2,curdate()-interval 7 day,850.00);
+insert into orders(customer_id,order_date,total_amount) values(3,curdate()-interval 9 day,880.00);
+insert into orders(customer_id,order_date,total_amount) values(4,curdate()-interval 20 day,1000.00);
+insert into orders(customer_id,order_date,total_amount) values(5,curdate()-interval 35 day,1200.00);
+insert into orders(customer_id,order_date,total_amount) values(6,curdate()-interval 35 day,1500.00);
+
+
+
+insert into products(name,price,description) values("fan",400,"battery and portable fan");
+insert into products(name,price,description) values("light",300,"LED torch light with battery");
+insert into products(name, price, description) values ("Product A", 45.00, "Sample product for task query");
+insert into products(name,price,description) values("AC",10000,"air conditioner with 1 year warranty");
+insert into products(name,price,description) values("fridge",30000,"fridger with digital and battery saving");
+insert into products(name,price,description) values("locker",5000,"locker with digital");
+insert into products(name,price,description) values("generator",15000,"sie portablity");
+insert into products(name,price,description) values("stablizer",4000,"stablizer with digital and more battery saving capabity");
+insert into products (name, price, description) values ('Product C', 40.00, 'Temporary description for testing');
+
+
+create table order_items(id int auto_increment primary key,order_id int,product_id int,foreign key(product_id) references products(id),foreign key(order_id) references orders(id));
+insert into order_items(order_id,product_id) values(2,3);
+insert into order_items(order_id,product_id) values(3,3);
+insert into order_items(order_id,product_id) values(4,3);
+
